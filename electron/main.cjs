@@ -6,54 +6,56 @@ let mainWindow;
 
 function createWindow() {
   mainWindow = new BrowserWindow({
-    width: 1280,
+    width: 1200,
     height: 800,
-    minWidth: 900,
-    minHeight: 600,
-    frame: false,                 // Custom Vista-style titlebar
-    transparent: true,            // Enable Aero glass transparency
+    frame: false,
+    transparent: true,
     backgroundColor: '#00000000',
-    show: false,                  // Show after ready-to-show for smoother glass fade
+    show: false,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
-      contextIsolation: true,
       nodeIntegration: false,
-    },
+      contextIsolation: true,
+      preload: path.join(__dirname, 'preload.cjs')
+    }
   });
 
-  // Load from Vite dev server during development
-  if (process.env.VITE_DEV_SERVER_URL) {
-    mainWindow.loadURL(process.env.VITE_DEV_SERVER_URL);
-    mainWindow.webContents.openDevTools({ mode: 'detach' });
-  } else {
-    mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
-  }
+  mainWindow.loadURL('http://localhost:5173');
+  mainWindow.webContents.openDevTools({ mode: 'detach' });
 
-  mainWindow.once('ready-to-show', () => mainWindow.show());
+  mainWindow.once('ready-to-show', () => {
+    mainWindow.show();
+  });
 
-  mainWindow.on('closed', () => (mainWindow = null));
+  mainWindow.on('closed', () => {
+    mainWindow = null;
+  });
 }
 
 /* === App lifecycle === */
 app.whenReady().then(createWindow);
+
 app.on('activate', () => {
   if (BrowserWindow.getAllWindows().length === 0) createWindow();
 });
+
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
 
 /* === Window control IPC === */
-ipcMain.on('window:minimize', () => {
+ipcMain.on('minimize-window', () => {
   if (mainWindow) mainWindow.minimize();
 });
 
-ipcMain.on('window:maximize', () => {
+ipcMain.on('maximize-window', () => {
   if (!mainWindow) return;
-  if (mainWindow.isMaximized()) mainWindow.unmaximize();
-  else mainWindow.maximize();
+  if (mainWindow.isMaximized()) {
+    mainWindow.unmaximize();
+  } else {
+    mainWindow.maximize();
+  }
 });
 
-ipcMain.on('window:close', () => {
+ipcMain.on('close-window', () => {
   if (mainWindow) mainWindow.close();
 });

@@ -1,0 +1,181 @@
+/* === Windows Vista Theme for Electron/Vite === */
+/* Author: You */
+/* Modernized and corrected for true Aero blur transparency */
+
+:root {
+  /* === Vista core palette === */
+  --vista-blue: #0078d7;
+  --vista-dark-blue: #0a246a;
+  --vista-accent: #64b5f6;
+
+  /* === Glass and shadow === */
+  --glass-tint: rgba(255, 255, 255, 0.10);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-highlight: rgba(255, 255, 255, 0.45);
+  --vista-shadow: 0 8px 20px rgba(10, 32, 80, 0.25);
+
+  /* === Text and font === */
+  --text-primary: #0a246a;
+  --text-light: #ffffff;
+  --vista-font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  /* === Command Prompt === */
+  --cmd-bg: #000;
+  --cmd-fg: #00ff00;
+
+  /* === Geometry === */
+  --radius-sm: 4px;
+  --glass-blur: 22px;
+  --glass-saturate: 160%;
+}
+
+/* === Global base === */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--vista-font);
+  overflow: hidden;
+}
+
+/* === Subtle pixel noise overlay === */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NgYGD4DwAB6QH3CmrLdAAAAABJRU5ErkJggg==");
+  opacity: 0.15;
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+/* === Common Vista glass panels === */
+.vista-glass {
+  position: relative;
+  background: var(--glass-tint);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(1.2);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(1.2);
+  box-shadow: var(--vista-shadow);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.vista-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  mix-blend-mode: screen;
+}
+
+/* === Title Bar === */
+.vista-titlebar {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-app-region: drag;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 12px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.vista-titlebar .title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* === Window Buttons === */
+.vista-winbtn {
+  width: 26px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: linear-gradient(to bottom, rgba(255,255,255,0.25), rgba(255,255,255,0.1));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--vista-dark-blue);
+  transition: all 0.15s ease-in-out;
+}
+
+.vista-winbtn.close {
+  background: linear-gradient(to bottom, #ff9999, #d9534f);
+  color: white;
+}
+
+.vista-winbtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* === Menu Bar === */
+.vista-menubar {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* === Sidebar === */
+.vista-sidebar {
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* === Terminal === */
+.vista-terminal {
+  background: var(--cmd-bg);
+  color: var(--cmd-fg);
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+}
+
+/* === Text Editor Area === */
+.vista-editor {
+  background: white;
+  color: #000;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  border-radius: 4px;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.1);
+  padding: 10px 14px;
+  overflow: auto;
+  resize: none;
+}
+
+/* Optional: subtle Vista glow border */
+.vista-editor:focus {
+  outline: 2px solid rgba(100, 180, 255, 0.8);
+  box-shadow: 0 0 8px rgba(100, 180, 255, 0.5);
+}

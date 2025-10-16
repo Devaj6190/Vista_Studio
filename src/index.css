@@ -1,0 +1,22 @@
+/* index.css — Vista global font + smooth rendering */
+:root {
+  --vista-font: "Segoe UI", "Tahoma", "Geneva", "Verdana", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--vista-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at top left, #2a5298 0%, #1e3c72 100%);
+  color: white;
+  font-family: var(--vista-font);
+}

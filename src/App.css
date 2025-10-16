@@ -1,0 +1,63 @@
+/* App.css — clean layout for Vista IDE */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: transparent;
+}
+
+/* Title bar (styled in vista-theme.css) */
+.vista-titlebar {
+  flex-shrink: 0;
+}
+
+/* Menu bar */
+.vista-menubar {
+  flex-shrink: 0;
+}
+
+/* Main content area (sidebar + editor) */
+.vista-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.vista-sidebar {
+  width: 220px;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+/* Editor/Content area */
+.vista-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Terminal */
+.vista-terminal {
+  height: 160px;
+  overflow-y: auto;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Vista-style scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.35);
+}
